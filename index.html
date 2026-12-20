@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Muhammad Hamza Daud — Mechanical Engineering Researcher</title>
-<meta name="description" content="Academic portfolio of Muhammad Hamza Daud, MSc Mechanical Engineer at TU Chemnitz, specializing in CAD design, FEM simulation, and precision machining.">
+<meta name="description" content="Academic portfolio of Muhammad Hamza Daud, MSc Mechanical Engineer at TU Chemnitz, specialising in CAD design, FEM simulation, and precision machining.">
 <style>
 :root{--navy:#0b2341;--navy-2:#12315a;--teal:#0e9594;--teal-dark:#0b6e6d;--ink:#22303e;--muted:#5d6d7d;--bg:#ffffff;--soft:#f3f6f9;--line:#e1e8ef}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -22,17 +22,19 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;flex-wra
 .nav-links a{color:#d7e4f0;font-size:.95rem}
 .nav-links a:hover{color:#fff;text-decoration:none}
 .nav-links a.active{color:#fff;border-bottom:2px solid var(--teal);padding-bottom:2px}
-header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 55%,#0d3d4a 100%);color:#fff;text-align:center;padding:4.6rem 1.5rem 4.2rem}
+header{position:relative;color:#fff;text-align:center;padding:4.6rem 1.5rem 4.2rem;background:linear-gradient(rgba(8,28,52,.82),rgba(11,45,66,.78)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/TU_Chemnitz.JPG/1280px-TU_Chemnitz.JPG") center 38%/cover no-repeat var(--navy)}
 .hero-pic{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:center 18%;border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:1.3rem}
 header h1{font-size:3rem;line-height:1.15;font-weight:700}
 .uni-line{font-size:1.18rem;color:#d9e8f4;margin-top:.8rem}
-.hero-sub{max-width:680px;margin:1rem auto 0;color:#c3d5e6;font-size:1rem}
+.hero-sub{max-width:680px;margin:1rem auto 0;color:#d3e2ef;font-size:1rem}
 .hero-actions{margin-top:1.9rem;display:flex;justify-content:center;flex-wrap:wrap;gap:.85rem}
 .btn{display:inline-block;padding:.72rem 1.7rem;border-radius:6px;font-weight:600;font-size:.97rem}
 .btn-solid{background:var(--teal);color:#fff}
 .btn-solid:hover{background:#12b3b1;text-decoration:none}
 .btn-outline{border:1.5px solid rgba(255,255,255,.75);color:#fff}
 .btn-outline:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.photo-credit{position:absolute;right:.9rem;bottom:.55rem;font-size:.72rem;color:rgba(255,255,255,.72)}
+.photo-credit a{color:rgba(255,255,255,.85);text-decoration:underline}
 section{padding:4rem 0}
 section.soft{background:var(--soft)}
 h2{font-size:2rem;color:var(--navy);text-align:center;font-weight:700}
@@ -51,7 +53,6 @@ h2{font-size:2rem;color:var(--navy);text-align:center;font-weight:700}
 .job h3{color:var(--navy);font-size:1.22rem}
 .job .when{color:var(--teal-dark);font-weight:700;font-size:.93rem;white-space:nowrap}
 .job .org{color:var(--teal-dark);font-weight:600}
-.job .loc{color:var(--muted);font-size:.94rem}
 .job p{color:#41576d;margin-top:.5rem}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
 .card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:1.8rem 1.7rem;box-shadow:0 3px 14px rgba(11,35,65,.06)}
@@ -86,8 +87,17 @@ footer .section-sub{color:#a9bfd4}
 .social a{border:1px solid rgba(255,255,255,.4);color:#fff;padding:.4rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600}
 .social a:hover{background:rgba(255,255,255,.12);text-decoration:none}
 .copyright{border-top:1px solid rgba(255,255,255,.16);margin-top:3.2rem;padding:1.4rem 1rem;text-align:center;color:#93a9bf;font-size:.9rem}
+/* Scroll-reveal animations (only when JavaScript is available) */
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.22,.61,.36,1);transition-delay:var(--reveal-delay,0s);will-change:opacity,transform}
+.js .reveal-left{transform:translateX(-44px)}
+.js .reveal-right{transform:translateX(44px)}
+.js .reveal.visible{opacity:1;transform:none}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-anim{animation:heroFadeUp .95s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--hero-delay,0s)}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.hero-anim{animation:none}html{scroll-behavior:auto}}
 @media(max-width:760px){header h1{font-size:2.2rem}.about-grid{grid-template-columns:1fr;gap:1.8rem}.about-pic{max-width:320px;margin:0 auto;display:block}.pub{grid-template-columns:1fr;gap:.3rem}section{padding:3rem 0}}
 </style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
@@ -106,14 +116,15 @@ footer .section-sub{color:#a9bfd4}
 </nav>
 
 <header id="home">
-  <img class="hero-pic" src="profile.jpg" alt="Portrait of Muhammad Hamza Daud">
-  <h1>Muhammad Hamza Daud</h1>
-  <p class="uni-line">MSc Advanced Manufacturing at TU Chemnitz, Germany</p>
-  <p class="hero-sub">MSc Mechanical Engineer specializing in CAD design, FEM simulation, and precision machining — currently open to job and internship opportunities in Chemnitz and the surrounding region.</p>
-  <div class="hero-actions">
+  <img class="hero-pic hero-anim" style="--hero-delay:.05s" src="profile.jpg" alt="Portrait of Muhammad Hamza Daud">
+  <h1 class="hero-anim" style="--hero-delay:.18s">Muhammad Hamza Daud</h1>
+  <p class="uni-line hero-anim" style="--hero-delay:.32s">MSc Advanced Manufacturing at TU Chemnitz, Germany</p>
+  <p class="hero-sub hero-anim" style="--hero-delay:.46s">MSc Mechanical Engineer specialising in CAD design, FEM simulation, and precision machining — currently open to job and internship opportunities in Chemnitz and the surrounding region.</p>
+  <div class="hero-actions hero-anim" style="--hero-delay:.6s">
     <a class="btn btn-solid" href="#research">My Research</a>
     <a class="btn btn-outline" href="#contact">Contact Me</a>
   </div>
+  <p class="photo-credit">TU Chemnitz main building — photo by <a href="https://commons.wikimedia.org/wiki/File:TU_Chemnitz.JPG" target="_blank" rel="noopener">Aarp65</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
 </header>
 
 <section id="about">
@@ -125,7 +136,7 @@ footer .section-sub{color:#a9bfd4}
       <div class="about-text">
         <h3>Mechanical Engineering Researcher</h3>
         <p>I am an MSc Mechanical Engineer based in Chemnitz, Germany. I hold an MSc in CAD/CAM from the University of Miskolc and a BE in Mechanical Engineering from the National University of Sciences and Technology (NUST), and I am currently pursuing an MSc in Advanced Manufacturing at TU Chemnitz.</p>
-        <p>My work combines CAD modeling, finite element simulation, and precision machining. I model components in tools such as Siemens NX, Creo, and SolidWorks, validate designs with NX Nastran and ANSYS, and study how real machining processes affect the accuracy of the finished part. In 2025 I published research on form accuracy in turning and on the nonlinear stability of arched structures.</p>
+        <p>My work combines CAD modelling, finite element simulation, and precision machining. I model components in tools such as Siemens NX, Creo, and SolidWorks, validate designs with NX Nastran and ANSYS, and study how real machining processes affect the accuracy of the finished part. In 2025 I published research on form accuracy in turning and on the nonlinear stability of arched structures.</p>
         <p>My studies and research have taken me across Pakistan, Hungary, Germany, Poland, France, and Slovenia. I am now looking for a job or internship in the Chemnitz area where I can apply these skills to practical engineering problems.</p>
         <div class="tags">
           <span class="chip">CAD Design</span>
@@ -177,18 +188,18 @@ footer .section-sub{color:#a9bfd4}
         <ul>
           <li>Cutting force analysis</li>
           <li>Tool wear effects</li>
-          <li>Cutting parameter optimization</li>
+          <li>Cutting parameter optimisation</li>
           <li>Geometric accuracy of turned parts</li>
         </ul>
       </div>
       <div class="card">
         <h3>FEM Simulation</h3>
-        <p>Finite element modeling of mechanical components and structures, from CAD geometry through to validated structural analysis.</p>
+        <p>Finite element modelling of mechanical components and structures, from CAD geometry through to validated structural analysis.</p>
         <h4>Key Focus Areas</h4>
         <ul>
           <li>Structural analysis in NX Nastran</li>
           <li>Simulation workflows in ANSYS</li>
-          <li>CAD modeling in Siemens NX, Creo, and SolidWorks</li>
+          <li>CAD modelling in Siemens NX, Creo, and SolidWorks</li>
           <li>Nonlinear stability and buckling</li>
         </ul>
       </div>
@@ -197,9 +208,9 @@ footer .section-sub{color:#a9bfd4}
         <p>Thermal simulation of brake discs under braking loads, supporting safe and reliable automotive component design.</p>
         <h4>Key Focus Areas</h4>
         <ul>
-          <li>Temperature distribution modeling</li>
+          <li>Temperature distribution modelling</li>
           <li>Heat dissipation under braking</li>
-          <li>Thermal–structural component behavior</li>
+          <li>Thermal–structural component behaviour</li>
           <li>Design validation by simulation</li>
         </ul>
       </div>
@@ -224,7 +235,7 @@ footer .section-sub{color:#a9bfd4}
       </div>
       <div class="card">
         <h3>Nonlinear Stability of a Circular Arch</h3>
-        <p>Numerical analysis of the nonlinear stability and buckling behavior of a simply supported circular arch, published in 2025.</p>
+        <p>Numerical analysis of the nonlinear stability and buckling behaviour of a simply supported circular arch, published in 2025.</p>
         <div class="tags"><span class="chip">Structural Mechanics</span><span class="chip">Simulation</span><span class="chip">2025 Publication</span></div>
       </div>
     </div>
@@ -247,7 +258,7 @@ footer .section-sub{color:#a9bfd4}
         <div class="year">2025</div>
         <div>
           <h3>Nonlinear Stability Analysis of a Simply Supported Circular Arch</h3>
-          <p>Numerical study of the nonlinear stability and buckling behavior of a simply supported circular arch.</p>
+          <p>Numerical study of the nonlinear stability and buckling behaviour of a simply supported circular arch.</p>
         </div>
       </div>
     </div>
@@ -291,6 +302,47 @@ footer .section-sub{color:#a9bfd4}
   </div>
   <div class="copyright">© 2026 Muhammad Hamza Daud · MSc Mechanical Engineer · Chemnitz, Germany</div>
 </footer>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Tag the elements that should reveal on scroll, staggered within each group.
+  var groups = [
+    { selector: "section h2, footer h2", variant: "" },
+    { selector: ".section-sub", variant: "" },
+    { selector: ".about-pic", variant: "reveal-left" },
+    { selector: ".about-text", variant: "reveal-right" },
+    { selector: ".job", variant: "" },
+    { selector: "#research .card", variant: "" },
+    { selector: "#projects .card", variant: "" },
+    { selector: ".pub", variant: "" },
+    { selector: ".edu-list li", variant: "" },
+    { selector: ".contact-grid > div", variant: "" }
+  ];
+  var targets = [];
+  groups.forEach(function (group) {
+    document.querySelectorAll(group.selector).forEach(function (el, i) {
+      el.classList.add("reveal");
+      if (group.variant) el.classList.add(group.variant);
+      el.style.setProperty("--reveal-delay", Math.min(i * 0.14, 0.42) + "s");
+      targets.push(el);
+    });
+  });
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    targets.forEach(function (el) { el.classList.add("visible"); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+  targets.forEach(function (el) { observer.observe(el); });
+})();
+</script>
 
 </body>
 </html>
