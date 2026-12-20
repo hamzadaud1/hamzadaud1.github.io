@@ -64,7 +64,7 @@ h2{font-size:2rem;color:var(--navy);text-align:center;font-weight:700}
 .card li::before{content:"•";color:var(--teal);font-weight:700;position:absolute;left:0}
 .card .tags{margin-top:1.15rem}
 .card .chip{font-size:.8rem;padding:.22rem .65rem}
-.pub-list{max-width:900px;margin:0 auto}
+#research .card{padding:0;background:transparent;border:none;box-shadow:none;perspective:1200px;min-height:350px;cursor:pointer} .flip-inner{position:relative;width:100%;height:100%;min-height:350px;transition:transform .8s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d} @media(hover:hover){#research .card:hover .flip-inner{transform:rotateY(180deg)}} #research .card.flipped .flip-inner{transform:rotateY(180deg)} .flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:1.9rem 1.7rem;box-shadow:0 3px 14px rgba(11,35,65,.06);display:flex;flex-direction:column;justify-content:center} .flip-back{transform:rotateY(180deg);background:linear-gradient(160deg,#ffffff,#eef6f6)} .flip-hint{margin-top:1.3rem;color:var(--teal-dark);font-size:.85rem;font-weight:700;letter-spacing:.04em} .pub-list{max-width:900px;margin:0 auto}
 .pub{display:grid;grid-template-columns:84px 1fr;gap:1.6rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
 .pub:last-child{border-bottom:none}
 .pub .year{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--teal-dark)}
@@ -305,7 +305,7 @@ footer .section-sub{color:#a9bfd4}
 
 <script>
 (function () {
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("#research .card").forEach(function (card) { var title = card.querySelector("h3"); var desc = card.querySelector("p"); var heading = card.querySelector("h4"); var list = card.querySelector("ul"); if (!title || !desc || !heading || !list) return; var inner = document.createElement("div"); inner.className = "flip-inner"; var front = document.createElement("div"); front.className = "flip-face flip-front"; var back = document.createElement("div"); back.className = "flip-face flip-back"; var hint = document.createElement("p"); hint.className = "flip-hint"; hint.textContent = "Hover or tap to see key focus areas"; front.appendChild(title); front.appendChild(desc); front.appendChild(hint); back.appendChild(heading); back.appendChild(list); inner.appendChild(front); inner.appendChild(back); card.textContent = ""; card.appendChild(inner); card.setAttribute("tabindex", "0"); card.setAttribute("role", "button"); card.setAttribute("aria-pressed", "false"); card.setAttribute("aria-label", title.textContent + " — flip card"); function toggleFlip() { var flipped = card.classList.toggle("flipped"); card.setAttribute("aria-pressed", flipped ? "true" : "false"); } card.addEventListener("click", toggleFlip); card.addEventListener("keydown", function (event) { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggleFlip(); } }); });   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Tag the elements that should reveal on scroll, staggered within each group.
   var groups = [
     { selector: "section h2, footer h2", variant: "" },
