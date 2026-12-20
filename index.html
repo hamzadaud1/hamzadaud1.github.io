@@ -3,283 +3,293 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Hamza Daud — MSc Mechanical Engineer</title>
-<meta name="description" content="Portfolio of Muhammad Hamza Daud, MSc Mechanical Engineer based in Chemnitz, Germany, specializing in CAD design, FEM simulation, and precision machining.">
+<title>Muhammad Hamza Daud — Mechanical Engineering Researcher</title>
+<meta name="description" content="Academic portfolio of Muhammad Hamza Daud, MSc Mechanical Engineer at TU Chemnitz, specializing in CAD design, FEM simulation, and precision machining.">
 <style>
-:root{--navy:#0a1f3c;--navy-2:#10294d;--teal:#0e9594;--teal-light:#14b8b6;--ink:#1c2b3a;--muted:#5a6b7c;--bg:#f4f7fa;--card:#ffffff;--line:#dbe4ee}
+:root{--navy:#0b2341;--navy-2:#12315a;--teal:#0e9594;--teal-dark:#0b6e6d;--ink:#22303e;--muted:#5d6d7d;--bg:#ffffff;--soft:#f3f6f9;--line:#e1e8ef}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
-a{color:var(--teal);text-decoration:none}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+h1,h2,.brand{font-family:Georgia,"Times New Roman",serif}
+a{color:var(--teal-dark);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1020px;margin:0 auto;padding:0 1.5rem}
-nav{position:sticky;top:0;z-index:20;background:rgba(10,31,60,.97);box-shadow:0 2px 14px rgba(10,31,60,.25)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.4rem;padding-top:.85rem;padding-bottom:.85rem}
-.brand{color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
-.brand span{color:var(--teal-light)}
-.nav-links{display:flex;flex-wrap:wrap;gap:1.25rem}
-.nav-links a{color:#cfe3f2;font-size:.92rem;font-weight:600}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+nav{position:sticky;top:0;z-index:20;background:var(--navy)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1.5rem;padding-top:.95rem;padding-bottom:.95rem}
+.brand{color:#fff;font-size:1.3rem;font-weight:700}
+.brand:hover{text-decoration:none}
+.nav-links{display:flex;flex-wrap:wrap;gap:1.6rem}
+.nav-links a{color:#d7e4f0;font-size:.95rem}
 .nav-links a:hover{color:#fff;text-decoration:none}
-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#0d3a4a 100%);color:#fff;padding:4.6rem 0 4.2rem}
-.hero{display:flex;align-items:center;gap:2.4rem;flex-wrap:wrap}
-.profile-pic{width:200px;height:200px;border-radius:50%;object-fit:cover;object-position:center 18%;border:4px solid var(--teal-light);box-shadow:0 12px 32px rgba(0,0,0,.4);flex-shrink:0}
-.hero-text{flex:1;min-width:290px}
-.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;color:var(--teal-light);font-weight:700;margin-bottom:.7rem}
-header h1{font-size:2.7rem;line-height:1.15}
-header .role{font-size:1.28rem;color:#cfe3f2;margin-top:.55rem}
-header .intro{max-width:660px;margin-top:1.05rem;color:#e6eef6}
-.badge{display:inline-block;margin-top:1.35rem;background:rgba(20,184,182,.16);border:1px solid var(--teal-light);color:#bdf0ef;padding:.45rem 1rem;border-radius:999px;font-size:.92rem;font-weight:600}
-.actions{margin-top:1.55rem;display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-block;padding:.65rem 1.3rem;border-radius:8px;font-weight:600;font-size:.95rem}
-.btn-primary{background:var(--teal);color:#fff}
-.btn-primary:hover{background:var(--teal-light);text-decoration:none}
-.btn-ghost{border:1px solid #7fa3c4;color:#e6eef6}
-.btn-ghost:hover{border-color:#fff;text-decoration:none}
-section{padding:3.4rem 0}
-section.alt{background:#fff}
-h2{font-size:1.7rem;color:var(--navy);margin-bottom:.5rem}
-.section-sub{color:var(--muted);max-width:700px;margin-bottom:1.9rem}
-.rule{width:64px;height:4px;background:var(--teal);border-radius:2px;margin-bottom:1.1rem}
-.about-grid{display:flex;gap:2.4rem;flex-wrap:wrap;align-items:flex-start}
-.about-pic{width:260px;max-width:100%;border-radius:16px;object-fit:cover;object-position:center 15%;aspect-ratio:4/5;border:3px solid var(--line);box-shadow:0 8px 24px rgba(10,31,60,.14)}
-.about-text{flex:1;min-width:300px}
-.about-text p{margin-bottom:1rem;color:#33465a}
-.tags{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.2rem}
-.chip{background:#e6f4f4;border:1px solid #bfe3e2;color:#0b5f5e;padding:.35rem .85rem;border-radius:999px;font-size:.9rem;font-weight:600}
-.timeline{border-left:3px solid var(--line);margin-left:.5rem;padding-left:1.8rem}
-.job{position:relative;padding-bottom:2rem}
-.job:last-child{padding-bottom:.2rem}
-.job::before{content:"";position:absolute;left:-2.28rem;top:.45rem;width:13px;height:13px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 0 0 2px var(--teal-light)}
-.job h3{color:var(--navy);font-size:1.15rem}
-.job .where{color:var(--teal);font-weight:700}
-.job .when{color:var(--muted);font-size:.92rem;font-weight:600}
-.job p{color:#41576d;margin-top:.45rem;max-width:760px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.6rem;box-shadow:0 3px 12px rgba(10,31,60,.06);transition:transform .18s ease,box-shadow .18s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(10,31,60,.13)}
-section.alt .card{background:var(--bg)}
-.icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--navy),#0d4a55);color:#bdf0ef;display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:1rem}
-.card h3{color:var(--navy);font-size:1.12rem;margin-bottom:.55rem}
-.card p{color:var(--muted);font-size:.97rem}
-.card .tags{margin-top:1rem}
+.nav-links a.active{color:#fff;border-bottom:2px solid var(--teal);padding-bottom:2px}
+header{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 55%,#0d3d4a 100%);color:#fff;text-align:center;padding:4.6rem 1.5rem 4.2rem}
+.hero-pic{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:center 18%;border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(0,0,0,.35);margin-bottom:1.3rem}
+header h1{font-size:3rem;line-height:1.15;font-weight:700}
+.uni-line{font-size:1.18rem;color:#d9e8f4;margin-top:.8rem}
+.hero-sub{max-width:680px;margin:1rem auto 0;color:#c3d5e6;font-size:1rem}
+.hero-actions{margin-top:1.9rem;display:flex;justify-content:center;flex-wrap:wrap;gap:.85rem}
+.btn{display:inline-block;padding:.72rem 1.7rem;border-radius:6px;font-weight:600;font-size:.97rem}
+.btn-solid{background:var(--teal);color:#fff}
+.btn-solid:hover{background:#12b3b1;text-decoration:none}
+.btn-outline{border:1.5px solid rgba(255,255,255,.75);color:#fff}
+.btn-outline:hover{background:rgba(255,255,255,.12);text-decoration:none}
+section{padding:4rem 0}
+section.soft{background:var(--soft)}
+h2{font-size:2rem;color:var(--navy);text-align:center;font-weight:700}
+.section-sub{text-align:center;color:var(--muted);max-width:720px;margin:.7rem auto 2.6rem}
+.about-grid{display:grid;grid-template-columns:320px 1fr;gap:3rem;align-items:start;max-width:980px;margin:0 auto}
+.about-pic{width:100%;border-radius:10px;object-fit:cover;object-position:center 15%;aspect-ratio:4/5;box-shadow:0 8px 26px rgba(11,35,65,.16)}
+.about-text h3{color:var(--navy);font-size:1.3rem;margin-bottom:.8rem}
+.about-text p{color:#3a4c5e;margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.3rem}
+.chip{background:#e7f3f3;color:var(--teal-dark);padding:.32rem .85rem;border-radius:999px;font-size:.88rem;font-weight:600}
+.exp-list{max-width:900px;margin:0 auto}
+.job{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.job:first-child{padding-top:.4rem}
+.job:last-child{border-bottom:none}
+.job-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.3rem 1.5rem}
+.job h3{color:var(--navy);font-size:1.22rem}
+.job .when{color:var(--teal-dark);font-weight:700;font-size:.93rem;white-space:nowrap}
+.job .org{color:var(--teal-dark);font-weight:600}
+.job .loc{color:var(--muted);font-size:.94rem}
+.job p{color:#41576d;margin-top:.5rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:1.8rem 1.7rem;box-shadow:0 3px 14px rgba(11,35,65,.06)}
+.card h3{color:var(--navy);font-size:1.2rem;margin-bottom:.6rem}
+.card>p{color:var(--muted);font-size:.97rem}
+.card h4{color:var(--navy);font-size:.92rem;text-transform:uppercase;letter-spacing:.07em;margin:1.25rem 0 .55rem}
+.card ul{list-style:none}
+.card li{color:#41576d;font-size:.95rem;padding:.22rem 0 .22rem 1.15rem;position:relative}
+.card li::before{content:"•";color:var(--teal);font-weight:700;position:absolute;left:0}
+.card .tags{margin-top:1.15rem}
 .card .chip{font-size:.8rem;padding:.22rem .65rem}
-.pub-list,.edu-list{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1.7rem;box-shadow:0 3px 12px rgba(10,31,60,.06)}
-section.alt .pub-list,section.alt .edu-list{background:var(--bg)}
-.pub-list li,.edu-list li{padding:1.05rem 0;border-bottom:1px solid var(--line)}
-.pub-list li:last-child,.edu-list li:last-child{border-bottom:none}
-.pub-list strong,.edu-list strong{color:var(--navy)}
-.pub-list p,.edu-list p{color:var(--muted);font-size:.96rem}
-.year{float:right;color:var(--teal);font-weight:700}
-.contact{background:linear-gradient(135deg,var(--navy),#0d3a4a);color:#e6eef6;border-radius:16px;padding:2.4rem 2rem}
-.contact h2{color:#fff}
-.contact p{max-width:640px}
-footer{background:var(--navy);color:#a9bfd4;text-align:center;font-size:.9rem;padding:1.7rem 1rem}
-@media(max-width:640px){header h1{font-size:2.05rem}.profile-pic{width:155px;height:155px}.about-pic{width:100%}.year{float:none;display:block}section{padding:2.6rem 0}}
+.pub-list{max-width:900px;margin:0 auto}
+.pub{display:grid;grid-template-columns:84px 1fr;gap:1.6rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.pub:last-child{border-bottom:none}
+.pub .year{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--teal-dark)}
+.pub h3{color:var(--navy);font-size:1.13rem;line-height:1.45}
+.pub p{color:var(--muted);font-size:.96rem;margin-top:.35rem}
+.edu-list{max-width:900px;margin:0 auto;list-style:none}
+.edu-list li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem 1.5rem;padding:1.05rem 0;border-bottom:1px solid var(--line)}
+.edu-list li:last-child{border-bottom:none}
+.edu-list strong{color:var(--navy)}
+.edu-list .school{color:var(--muted)}
+.edu-list .when{color:var(--teal-dark);font-weight:700;font-size:.92rem}
+footer{background:var(--navy);color:#d7e4f0;padding:4rem 0 0}
+footer h2{color:#fff}
+footer .section-sub{color:#a9bfd4}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2rem;max-width:900px;margin:0 auto;text-align:center}
+.contact-grid h3{color:#fff;font-size:1.08rem;margin-bottom:.5rem}
+.contact-grid p{color:#c3d5e6;font-size:.97rem;word-break:break-word}
+.contact-grid a{color:#7fe0de}
+.social{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap}
+.social a{border:1px solid rgba(255,255,255,.4);color:#fff;padding:.4rem 1rem;border-radius:999px;font-size:.9rem;font-weight:600}
+.social a:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.copyright{border-top:1px solid rgba(255,255,255,.16);margin-top:3.2rem;padding:1.4rem 1rem;text-align:center;color:#93a9bf;font-size:.9rem}
+@media(max-width:760px){header h1{font-size:2.2rem}.about-grid{grid-template-columns:1fr;gap:1.8rem}.about-pic{max-width:320px;margin:0 auto;display:block}.pub{grid-template-columns:1fr;gap:.3rem}section{padding:3rem 0}}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top">Muhammad Hamza <span>Daud</span></a>
+    <a class="brand" href="#home">Muhammad Hamza Daud</a>
     <div class="nav-links">
+      <a class="active" href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#research">Research</a>
-      <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
-      <a href="#education">Education</a>
       <a href="#contact">Contact</a>
     </div>
   </div>
 </nav>
 
-<header id="top">
-  <div class="wrap hero">
-    <img class="profile-pic" src="profile.jpg" alt="Portrait of Muhammad Hamza Daud">
-    <div class="hero-text">
-      <p class="eyebrow">Mechanical Engineering · CAD · FEM Simulation</p>
-      <h1>Muhammad Hamza Daud</h1>
-      <p class="role">MSc Mechanical Engineer — Chemnitz, Germany</p>
-      <p class="intro">Mechanical engineer specializing in CAD design, finite element simulation, and precision machining. My research focuses on form accuracy in turning processes and thermal analysis of automotive components, combining experimental work with numerical modeling.</p>
-      <span class="badge">Open to job and internship opportunities in Chemnitz and the surrounding region</span>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:hamzadaud1100.edu@gmail.com">Email me</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammad-hamza-daud" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://orcid.org/0009-0002-7932-2135" target="_blank" rel="noopener">ORCID</a>
-        <a class="btn btn-ghost" href="https://github.com/hamzadaud1" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
+<header id="home">
+  <img class="hero-pic" src="profile.jpg" alt="Portrait of Muhammad Hamza Daud">
+  <h1>Muhammad Hamza Daud</h1>
+  <p class="uni-line">MSc Advanced Manufacturing at TU Chemnitz, Germany</p>
+  <p class="hero-sub">MSc Mechanical Engineer specializing in CAD design, FEM simulation, and precision machining — currently open to job and internship opportunities in Chemnitz and the surrounding region.</p>
+  <div class="hero-actions">
+    <a class="btn btn-solid" href="#research">My Research</a>
+    <a class="btn btn-outline" href="#contact">Contact Me</a>
   </div>
 </header>
 
-<section id="about" class="alt">
+<section id="about">
   <div class="wrap">
     <h2>About Me</h2>
-    <div class="rule"></div>
+    <p class="section-sub">Mechanical engineer working where design, simulation, and manufacturing meet.</p>
     <div class="about-grid">
       <img class="about-pic" src="profile.jpg" alt="Muhammad Hamza Daud">
       <div class="about-text">
-        <p>I'm an MSc Mechanical Engineer based in Chemnitz, Germany. I hold an MSc in CAD/CAM from the University of Miskolc and a BE in Mechanical Engineering from the National University of Sciences and Technology (NUST), and I am currently pursuing an MSc in Advanced Manufacturing at TU Chemnitz.</p>
-        <p>My work sits at the intersection of design, simulation, and manufacturing: I model components in CAD, validate them with finite element analysis, and study how real machining processes affect the accuracy of the finished part. In 2025 I published research on form accuracy in turning and on the nonlinear stability of arched structures.</p>
-        <p>My studies and research have taken me across Pakistan, Hungary, Germany, Poland, France, and Slovenia, and I am now looking for a job or internship in the Chemnitz area where I can put these skills to work on practical engineering problems.</p>
+        <h3>Mechanical Engineering Researcher</h3>
+        <p>I am an MSc Mechanical Engineer based in Chemnitz, Germany. I hold an MSc in CAD/CAM from the University of Miskolc and a BE in Mechanical Engineering from the National University of Sciences and Technology (NUST), and I am currently pursuing an MSc in Advanced Manufacturing at TU Chemnitz.</p>
+        <p>My work combines CAD modeling, finite element simulation, and precision machining. I model components in tools such as Siemens NX, Creo, and SolidWorks, validate designs with NX Nastran and ANSYS, and study how real machining processes affect the accuracy of the finished part. In 2025 I published research on form accuracy in turning and on the nonlinear stability of arched structures.</p>
+        <p>My studies and research have taken me across Pakistan, Hungary, Germany, Poland, France, and Slovenia. I am now looking for a job or internship in the Chemnitz area where I can apply these skills to practical engineering problems.</p>
         <div class="tags">
-          <span class="chip">Siemens NX</span>
-          <span class="chip">NX Nastran</span>
-          <span class="chip">ANSYS</span>
-          <span class="chip">Creo</span>
-          <span class="chip">SolidWorks</span>
-          <span class="chip">Python</span>
           <span class="chip">CAD Design</span>
           <span class="chip">FEM Simulation</span>
           <span class="chip">Precision Machining</span>
+          <span class="chip">Siemens NX</span>
+          <span class="chip">ANSYS</span>
+          <span class="chip">Python</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="experience">
+<section id="experience" class="soft">
   <div class="wrap">
     <h2>Work Experience</h2>
-    <div class="rule"></div>
-    <p class="section-sub">Industry training and research experience in mechanical engineering, manufacturing, and simulation.</p>
-    <div class="timeline">
+    <p class="section-sub">Research and industry experience in mechanical engineering and manufacturing.</p>
+    <div class="exp-list">
       <div class="job">
-        <h3>Researcher — Manufacturing &amp; Simulation</h3>
-        <p class="where">Form accuracy and structural stability research</p>
-        <p class="when">2025</p>
-        <p>Research on form accuracy and cutting forces in turning processes, including how tool wear and cutting parameters influence machined-part accuracy, alongside numerical work on the nonlinear stability of a simply supported circular arch. Both studies were published in 2025.</p>
+        <div class="job-head">
+          <h3>Researcher — Manufacturing &amp; Simulation</h3>
+          <span class="when">2025</span>
+        </div>
+        <p class="org">Form accuracy and structural stability research</p>
+        <p>Research on form accuracy and cutting forces in turning processes, examining how tool wear and cutting parameters influence machined-part accuracy, together with numerical work on the nonlinear stability of a simply supported circular arch. Both studies were published in 2025.</p>
       </div>
       <div class="job">
-        <h3>Mechanical Engineering Trainee</h3>
-        <p class="where">Kohinoor Textile Mills</p>
-        <p class="when">Dec 2022 – Mar 2023</p>
-        <p>Hands-on industrial training in a textile manufacturing environment, gaining practical exposure to plant machinery, mechanical systems, and day-to-day engineering operations on the production floor.</p>
+        <div class="job-head">
+          <h3>Mechanical Engineering Trainee</h3>
+          <span class="when">Dec 2022 – Mar 2023</span>
+        </div>
+        <p class="org">Kohinoor Textile Mills</p>
+        <p>Hands-on industrial training in a textile manufacturing environment, with practical exposure to plant machinery, mechanical systems, and day-to-day engineering operations on the production floor.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="research" class="alt">
+<section id="research">
   <div class="wrap">
     <h2>Research Focus</h2>
-    <div class="rule"></div>
-    <p class="section-sub">The areas I work in most: precision manufacturing, numerical simulation, and thermal analysis of mechanical components.</p>
-    <div class="grid">
+    <p class="section-sub">Precision manufacturing, numerical simulation, and thermal analysis of mechanical components.</p>
+    <div class="grid3">
       <div class="card">
-        <div class="icon">◎</div>
         <h3>Form Accuracy in Turning</h3>
-        <p>Investigating how cutting forces, tool wear, and cutting parameters shape the geometric accuracy of turned components, and how that accuracy can be predicted and improved.</p>
-        <div class="tags"><span class="chip">Precision Machining</span><span class="chip">Turning</span><span class="chip">Tool Wear</span></div>
+        <p>Understanding how the turning process shapes the geometric accuracy of machined components, and how that accuracy can be predicted and improved.</p>
+        <h4>Key Focus Areas</h4>
+        <ul>
+          <li>Cutting force analysis</li>
+          <li>Tool wear effects</li>
+          <li>Cutting parameter optimization</li>
+          <li>Geometric accuracy of turned parts</li>
+        </ul>
       </div>
       <div class="card">
-        <div class="icon">▦</div>
         <h3>FEM Simulation</h3>
-        <p>Finite element modeling of mechanical components and structures — from CAD geometry in Siemens NX, Creo, and SolidWorks to structural analysis in NX Nastran and ANSYS.</p>
-        <div class="tags"><span class="chip">NX Nastran</span><span class="chip">ANSYS</span><span class="chip">Structural Analysis</span></div>
+        <p>Finite element modeling of mechanical components and structures, from CAD geometry through to validated structural analysis.</p>
+        <h4>Key Focus Areas</h4>
+        <ul>
+          <li>Structural analysis in NX Nastran</li>
+          <li>Simulation workflows in ANSYS</li>
+          <li>CAD modeling in Siemens NX, Creo, and SolidWorks</li>
+          <li>Nonlinear stability and buckling</li>
+        </ul>
       </div>
       <div class="card">
-        <div class="icon">♨</div>
         <h3>Brake Disc Thermal Analysis</h3>
-        <p>Thermal simulation of brake discs, modeling temperature distribution and heat dissipation under braking loads to support safe, reliable component design.</p>
-        <div class="tags"><span class="chip">Thermal Simulation</span><span class="chip">Automotive</span><span class="chip">Heat Transfer</span></div>
+        <p>Thermal simulation of brake discs under braking loads, supporting safe and reliable automotive component design.</p>
+        <h4>Key Focus Areas</h4>
+        <ul>
+          <li>Temperature distribution modeling</li>
+          <li>Heat dissipation under braking</li>
+          <li>Thermal–structural component behavior</li>
+          <li>Design validation by simulation</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section id="projects">
+<section id="projects" class="soft">
   <div class="wrap">
     <h2>Featured Projects</h2>
-    <div class="rule"></div>
     <p class="section-sub">Selected engineering and research projects from my studies and publications.</p>
-    <div class="grid">
+    <div class="grid3">
       <div class="card">
         <h3>Form Accuracy &amp; Cutting Forces in Turning</h3>
         <p>Experimental and analytical study of the relationship between cutting forces, tool wear, and the form accuracy achieved in turning operations, published in 2025.</p>
-        <div class="tags"><span class="chip">Manufacturing</span><span class="chip">2025 Publication</span></div>
+        <div class="tags"><span class="chip">Precision Machining</span><span class="chip">Turning</span><span class="chip">2025 Publication</span></div>
       </div>
       <div class="card">
         <h3>Brake Disc Thermal Simulation</h3>
         <p>Finite element thermal model of a brake disc under braking conditions, examining temperature distribution and heat dissipation for component design.</p>
-        <div class="tags"><span class="chip">FEM</span><span class="chip">ANSYS</span><span class="chip">Thermal</span></div>
+        <div class="tags"><span class="chip">FEM</span><span class="chip">ANSYS</span><span class="chip">Thermal Analysis</span></div>
       </div>
       <div class="card">
         <h3>Nonlinear Stability of a Circular Arch</h3>
         <p>Numerical analysis of the nonlinear stability and buckling behavior of a simply supported circular arch, published in 2025.</p>
-        <div class="tags"><span class="chip">Structural Mechanics</span><span class="chip">2025 Publication</span></div>
-      </div>
-      <div class="card">
-        <h3>CAD Design &amp; Simulation Portfolio</h3>
-        <p>Component modeling and simulation work across Siemens NX, Creo, and SolidWorks, with Python used to support engineering analysis and data handling.</p>
-        <div class="tags"><span class="chip">Siemens NX</span><span class="chip">Creo</span><span class="chip">SolidWorks</span><span class="chip">Python</span></div>
+        <div class="tags"><span class="chip">Structural Mechanics</span><span class="chip">Simulation</span><span class="chip">2025 Publication</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="publications" class="alt">
+<section id="publications">
   <div class="wrap">
     <h2>Publications</h2>
-    <div class="rule"></div>
-    <p class="section-sub">Peer-reviewed research published in 2025.</p>
-    <ul class="pub-list">
-      <li>
-        <span class="year">2025</span>
-        <strong>Analysis of Form Accuracy and Cutting Forces in Turning Processes</strong>
-        <p>Research on the relationship between cutting forces, tool wear, and the form accuracy achieved in turning operations.</p>
-      </li>
-      <li>
-        <span class="year">2025</span>
-        <strong>Nonlinear Stability Analysis of a Simply Supported Circular Arch</strong>
-        <p>Numerical study of the nonlinear stability and buckling behavior of a simply supported circular arch.</p>
-      </li>
-    </ul>
-    <p style="margin-top:1.1rem">Full publication record: <a href="https://orcid.org/0009-0002-7932-2135" target="_blank" rel="noopener">ORCID 0009-0002-7932-2135</a></p>
-  </div>
-</section>
-
-<section id="education">
-  <div class="wrap">
-    <h2>Education</h2>
-    <div class="rule"></div>
-    <ul class="edu-list">
-      <li>
-        <span class="year">Ongoing</span>
-        <strong>MSc Advanced Manufacturing</strong>
-        <p>TU Chemnitz, Germany.</p>
-      </li>
-      <li>
-        <strong>MSc CAD/CAM</strong>
-        <p>University of Miskolc, Hungary.</p>
-      </li>
-      <li>
-        <strong>BE Mechanical Engineering</strong>
-        <p>National University of Sciences and Technology (NUST).</p>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section id="contact" class="alt">
-  <div class="wrap">
-    <div class="contact">
-      <h2>Get in Touch</h2>
-      <div class="rule"></div>
-      <p>I'm currently looking for a job or internship opportunity in Chemnitz and the surrounding region, in mechanical design, simulation, or manufacturing engineering. I'd be pleased to hear from you.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:hamzadaud1100.edu@gmail.com">hamzadaud1100.edu@gmail.com</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/muhammad-hamza-daud" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://orcid.org/0009-0002-7932-2135" target="_blank" rel="noopener">ORCID</a>
-        <a class="btn btn-ghost" href="https://github.com/hamzadaud1" target="_blank" rel="noopener">GitHub</a>
+    <p class="section-sub">Peer-reviewed research published in 2025. Full record on <a href="https://orcid.org/0009-0002-7932-2135" target="_blank" rel="noopener">ORCID</a>.</p>
+    <div class="pub-list">
+      <div class="pub">
+        <div class="year">2025</div>
+        <div>
+          <h3>Analysis of Form Accuracy and Cutting Forces in Turning Processes</h3>
+          <p>Research on the relationship between cutting forces, tool wear, and the form accuracy achieved in turning operations.</p>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="year">2025</div>
+        <div>
+          <h3>Nonlinear Stability Analysis of a Simply Supported Circular Arch</h3>
+          <p>Numerical study of the nonlinear stability and buckling behavior of a simply supported circular arch.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <p>© 2026 Muhammad Hamza Daud · MSc Mechanical Engineer · Chemnitz, Germany</p>
+<section id="education" class="soft">
+  <div class="wrap">
+    <h2>Education</h2>
+    <p class="section-sub">An international academic path across Pakistan, Hungary, and Germany.</p>
+    <ul class="edu-list">
+      <li><span><strong>MSc Advanced Manufacturing</strong> <span class="school">— TU Chemnitz, Germany</span></span><span class="when">Ongoing</span></li>
+      <li><span><strong>MSc CAD/CAM</strong> <span class="school">— University of Miskolc, Hungary</span></span><span class="when"></span></li>
+      <li><span><strong>BE Mechanical Engineering</strong> <span class="school">— National University of Sciences and Technology (NUST)</span></span><span class="when"></span></li>
+    </ul>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact Me</h2>
+    <p class="section-sub">I am looking for a job or internship opportunity in Chemnitz and the surrounding region, in mechanical design, simulation, or manufacturing engineering. I would be pleased to hear from you.</p>
+    <div class="contact-grid">
+      <div>
+        <h3>Email</h3>
+        <p><a href="mailto:hamzadaud1100.edu@gmail.com">hamzadaud1100.edu@gmail.com</a></p>
+      </div>
+      <div>
+        <h3>Location</h3>
+        <p>TU Chemnitz<br>Chemnitz, Germany</p>
+      </div>
+      <div>
+        <h3>Connect With Me</h3>
+        <div class="social">
+          <a href="https://github.com/hamzadaud1" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/muhammad-hamza-daud" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://orcid.org/0009-0002-7932-2135" target="_blank" rel="noopener">ORCID</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Muhammad Hamza Daud · MSc Mechanical Engineer · Chemnitz, Germany</div>
 </footer>
 
 </body>
