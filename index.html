@@ -361,3 +361,128 @@ Email: '+email+'
 <script>/* Achievement click in capture phase, before older track handlers stop it: back non-certificate click returns to front, front click flips, and movement stop/resume toggles via the track handler. Image clicks pass through to zoom. */(function(){var t=document.querySelector('.marquee-track');if(!t)return;var area=t.closest('section')||t,downX=null,guard=false;area.addEventListener('pointerdown',function(e){downX=e.clientX},true);area.addEventListener('click',function(e){var el=document.elementFromPoint(e.clientX,e.clientY);if(guard||!el||!t.contains(el))return;if(downX!==null&&Math.abs(e.clientX-downX)>=6)return;e.stopPropagation();var im=el.matches('img')?el:null;if(!im){var cc=el.closest?el.closest('.achievement-card'):null;if(cc)cc.querySelectorAll('img').forEach(function(i){var r=i.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)im=i})}if(im){var lb=document.getElementById('lb2');if(lb){lb.querySelector('img').src=im.src;lb.style.display='flex';lb.style.pointerEvents='auto'}return}var c=el.closest?el.closest('.achievement-card'):null;if(c){if(c.classList.contains('ach-latched')){c.classList.remove('ach-latched');c.dataset.achSuppress='1'}else{delete c.dataset.achSuppress;c.classList.add('ach-latched')}}},true)})();</script>
 
 <style>/* Normal cursor on achievement cards: no grab/hand on hover, pointer only on picture/certificate. */.marquee,.marquee:active,.achievement-card,.ach-back,#lb2{cursor:default!important}.achievement-card img{cursor:pointer!important}</style><script>/* Flip back reliably: a latched card returns to front shortly after the mouse is no longer over that card (700ms hysteresis, so the moving track and mid-flip hit-area cannot shiver it), and immediately on leaving the section or back click (existing handlers). Touch taps are not auto-unflipped. */(function(){var t=document.querySelector('.marquee-track');if(!t)return;var mx=-9999,my=-9999,mouse=false,away=new WeakMap();document.addEventListener('pointermove',function(e){mouse=(e.pointerType==='mouse'||e.pointerType==='pen');mx=e.clientX;my=e.clientY},true);document.addEventListener('pointerdown',function(e){mouse=(e.pointerType==='mouse'||e.pointerType==='pen')},true);setInterval(function(){if(!mouse)return;var now=Date.now();t.querySelectorAll('.achievement-card.ach-latched').forEach(function(c){var r=c.getBoundingClientRect();var over=mx>=r.left-8&&mx<=r.right+8&&my>=r.top-8&&my<=r.bottom+8;if(over){away.delete(c)}else if(!away.has(c)){away.set(c,now)}else if(now-away.get(c)>700){c.classList.remove('ach-latched');away.delete(c)}})},200)})();</script>
+<style>/* Achievement cards, final interaction contract (22 Dec 2026): hover flips temporarily and flips back when the cursor leaves that card; click/tap pins the back so it can be read, click/tap again returns it. Older layered handlers toggle .ach-latched/.flipped/.is-flipped, which are visual no-ops now; .ach-show is the only flip class. Carousel transform uses --ach2-x driven by the controller below, pausing while a card is hovered or pinned so the back can be read. Normal cursor, pointer only on picture/certificate. */
+.achievement-card.ach-latched,.achievement-card.flipped,.achievement-card.is-flipped,.achievement-card:hover{transform:none!important}
+.achievement-card.ach-show{transform:rotateY(180deg)!important}
+.marquee-track{transform:translate3d(var(--ach2-x,0px),0,0)!important;will-change:transform}
+.marquee,.marquee:active,.achievement-card,.ach-back,#lb2{cursor:default!important}
+.achievement-card img{cursor:pointer!important;-webkit-user-drag:none;user-select:none}
+</style><script>/* Achievement card controller: single authority for flip, pin, drag and carousel.
+   Mouse/pen hover over a card flips it to the back; moving the cursor off that card flips it back promptly.
+   Click (or touch tap) pins the back so it stays for reading after the cursor moves away; click/tap again unpins and returns it.
+   Dragging moves the carousel and never toggles a flip. Picture/certificate click opens zoom without changing the pin; outside click closes zoom (existing lightbox handler).
+   Carousel auto-cycles, pausing while a card is hovered or pinned, while dragging, or while zoom is open. */
+(function(){
+var track=document.querySelector('.marquee-track');
+if(!track||track.dataset.achController)return;
+track.dataset.achController='1';
+var lb=document.getElementById('lb2');
+var hoverCard=null,hoverRect=null,suppressCard=null;
+var pinned=new Set();
+var mx=-9999,my=-9999,mouseType=false;
+var x=0,dragging=false,downX=null,downY=null,startOff=0,moved=false,lastDragAt=0;
+function cards(){return track.querySelectorAll('.achievement-card')}
+function render(){
+  cards().forEach(function(c){
+    var show=pinned.has(c)||(c===hoverCard&&c!==suppressCard);
+    c.classList.toggle('ach-show',!!show);
+  });
+}
+function fullRect(c){
+  var r=c.getBoundingClientRect(),cx=r.left+r.width/2,w=Math.max(r.width,270);
+  return {left:cx-w/2,right:cx+w/2,top:r.top,bottom:r.bottom};
+}
+function outside(rect,pad){
+  return mx<rect.left-pad||mx>rect.right+pad||my<rect.top-pad||my>rect.bottom+pad;
+}
+function clearHover(){
+  if(suppressCard&&suppressCard===hoverCard)suppressCard=null;
+  hoverCard=null;hoverRect=null;render();
+}
+function setHover(c){
+  if(c===hoverCard)return;
+  if(suppressCard&&suppressCard!==c)suppressCard=null;
+  hoverCard=c;hoverRect=fullRect(c);render();
+}
+function wrap(){
+  var half=track.scrollWidth/2;
+  if(half>0){while(x<=-half)x+=half;while(x>0)x-=half;}
+}
+function apply(){wrap();track.style.setProperty('--ach2-x',x+'px');}
+function paused(){
+  return dragging||!!hoverCard||pinned.size>0||(lb&&lb.style.display==='flex');
+}
+(function tick(){
+  if(!paused())x-=0.6;
+  apply();
+  requestAnimationFrame(tick);
+})();
+window.addEventListener('pointermove',function(e){
+  if(e.pointerType==='mouse'||e.pointerType==='pen'){mouseType=true;mx=e.clientX;my=e.clientY;}
+  if(dragging&&downX!==null){
+    var dx=e.clientX-downX;
+    if(Math.abs(dx)>=6)moved=true;
+    if(moved){x=startOff+dx;apply();}
+  }
+  if(mouseType&&hoverCard&&hoverRect&&outside(hoverRect,4))clearHover();
+},true);
+window.addEventListener('pointerover',function(e){
+  if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+  mouseType=true;mx=e.clientX;my=e.clientY;
+  var c=e.target.closest?e.target.closest('.achievement-card'):null;
+  if(c&&track.contains(c))setHover(c);
+  else if(hoverCard&&hoverRect&&outside(hoverRect,4))clearHover();
+},true);
+window.addEventListener('pointerout',function(e){
+  if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+  if(!hoverCard)return;
+  if(e.relatedTarget&&hoverCard.contains(e.relatedTarget))return;
+  mx=e.clientX;my=e.clientY;
+  if(hoverRect&&outside(hoverRect,4))clearHover();
+},true);
+setInterval(function(){
+  if(mouseType&&hoverCard&&hoverRect&&outside(hoverRect,4))clearHover();
+},100);
+window.addEventListener('scroll',function(){
+  if(hoverCard)hoverRect=fullRect(hoverCard);
+},{passive:true});
+window.addEventListener('pointerdown',function(e){
+  if(!track.contains(e.target))return;
+  dragging=true;moved=false;downX=e.clientX;downY=e.clientY;startOff=x;
+  if(e.pointerType==='mouse'||e.pointerType==='pen'){mouseType=true;mx=e.clientX;my=e.clientY;}
+},true);
+function endDrag(){
+  if(dragging&&moved)lastDragAt=Date.now();
+  dragging=false;
+}
+window.addEventListener('pointerup',endDrag,true);
+window.addEventListener('pointercancel',endDrag,true);
+window.addEventListener('click',function(e){
+  var el=document.elementFromPoint(e.clientX,e.clientY);
+  if(!el||!track.contains(el))return;
+  var dist=downX===null?0:Math.abs(e.clientX-downX);
+  if(moved||dist>=6||Date.now()-lastDragAt<50){
+    e.stopPropagation();e.preventDefault();moved=false;return;
+  }
+  var card=el.closest?el.closest('.achievement-card'):null;
+  if(!card)return;
+  var im=el.matches&&el.matches('img')?el:(el.closest?el.closest('img'):null);
+  if(im&&!card.contains(im))im=null;
+  e.stopPropagation();
+  if(im){
+    if(lb){lb.querySelector('img').src=im.src;lb.style.display='flex';lb.style.pointerEvents='auto';}
+    return;
+  }
+  if(pinned.has(card)){
+    pinned.delete(card);
+    if(hoverCard===card)suppressCard=card;
+  }else{
+    pinned.add(card);
+    if(suppressCard===card)suppressCard=null;
+  }
+  render();
+},true);
+track.querySelectorAll('img').forEach(function(i){i.draggable=false;});
+render();
+})();
+</script>
