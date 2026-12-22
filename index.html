@@ -523,3 +523,137 @@ window.addEventListener('resize',function(){setTimeout(check,80)},{passive:true}
 setTimeout(check,300);
 })();
 </script>
+
+<style>/* Achievement second-click fix (22 Dec 2026). Root cause: when a card is
+   rotateY(180deg), elementFromPoint can still return the hidden FRONT picture
+   (front children have no backface-visibility), so a click on back text was
+   misread as a picture/zoom click and never unpinned. This controller never
+   trusts elementFromPoint or the click target (older code also setPointerCapture
+   on .marquee, retargeting clicks). It finds the card by geometry and only
+   zooms the picture on the face that is actually showing. */
+.achievement-card.ach-show2{transform:rotateY(180deg)!important}
+.achievement-card.ach-force-front{transform:none!important}
+.marquee-track{transform:translate3d(var(--ach3-x,0px),0,0)!important;animation:none!important;will-change:transform}
+.marquee,.marquee:active,.achievement-card,.ach-back{cursor:default!important}
+.achievement-card img{cursor:pointer!important;-webkit-user-drag:none;user-select:none}
+.ach-back{backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important}
+@media(max-width:700px){
+.marquee{overflow:hidden!important;-webkit-mask-image:none!important;mask-image:none!important;touch-action:pan-y!important}
+.marquee-track{opacity:1!important;visibility:visible!important;align-items:stretch!important}
+.achievement-card{flex:0 0 min(270px,80vw)!important;width:min(270px,80vw)!important;opacity:1!important;visibility:visible!important}
+}
+</style><script>/* Single authority v2: hover temporary, click text pin/unpin immediate,
+   picture on showing face zooms only, drag never toggles, own carousel offset
+   so an unpin also resumes movement even though the v1 controller still
+   believes the card is pinned. */
+(function(){
+var track=document.querySelector('.marquee-track');
+if(!track||track.dataset.achController2)return;
+track.dataset.achController2='1';
+var marquee=track.closest('.marquee')||track.parentElement;
+var lb=document.getElementById('lb2');
+var pinned=new Set(),hoverCard=null,suppressCard=null;
+var downX=null,downY=null,moved=false,lastDragAt=0,dragging=false,startOff=0;
+var x=0;
+try{var m=getComputedStyle(track).transform.match(/matrix\(([^)]+)\)/);
+if(m)x=parseFloat(m[1].split(',')[4])||0;}catch(e){}
+function cards(){return Array.prototype.slice.call(track.querySelectorAll('.achievement-card'));}
+function showing(c){return pinned.has(c)||(c===hoverCard&&c!==suppressCard);}
+function render(){
+  cards().forEach(function(c){
+    var show=showing(c);
+    c.classList.remove('ach-show','ach-latched','flipped','is-flipped');
+    c.classList.toggle('ach-show2',show);
+    c.classList.toggle('ach-force-front',!show);
+  });
+}
+function cardAt(px,py){
+  var list=cards(),best=null,bestArea=1e18;
+  for(var i=0;i<list.length;i++){
+    var r=list[i].getBoundingClientRect();
+    if(r.width<20)continue;
+    var cx=r.left+r.width/2,w=Math.max(r.width,240);
+    if(px>=cx-w/2&&px<=cx+w/2&&py>=r.top&&py<=r.bottom){
+      var area=w*r.height;
+      if(area<bestArea){bestArea=area;best=list[i];}
+    }
+  }
+  return best;
+}
+function visiblePicture(c,px,py){
+  var imgs=c.querySelectorAll('img');
+  for(var i=0;i<imgs.length;i++){
+    var im=imgs[i],inBack=!!(im.closest&&im.closest('.ach-back'));
+    if(showing(c)!==inBack)continue;
+    var r=im.getBoundingClientRect();
+    if(r.width>20&&px>=r.left&&px<=r.right&&py>=r.top&&py<=r.bottom)return im;
+  }
+  return null;
+}
+function wrap(){
+  var half=track.scrollWidth/2;
+  if(half>0){while(x<=-half)x+=half;while(x>0)x-=half;}
+}
+function apply(){wrap();track.style.setProperty('--ach3-x',x+'px');}
+function zoomOpen(){return lb&&lb.style.display==='flex';}
+(function tick(){
+  if(!dragging&&!hoverCard&&pinned.size===0&&!zoomOpen())x-=0.6;
+  apply();requestAnimationFrame(tick);
+})();
+window.addEventListener('pointermove',function(e){
+  if(dragging&&downX!==null){
+    var dx=e.clientX-downX;
+    if(Math.abs(dx)>=6)moved=true;
+    if(moved){x=startOff+dx;apply();}
+  }
+  if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+  var c=cardAt(e.clientX,e.clientY);
+  if(c!==hoverCard){
+    if(suppressCard&&suppressCard!==c)suppressCard=null;
+    hoverCard=c;render();
+  }
+},true);
+window.addEventListener('pointerdown',function(e){
+  if(!marquee||!marquee.contains(e.target))return;
+  dragging=true;moved=false;downX=e.clientX;downY=e.clientY;startOff=x;
+},true);
+function endDrag(e){
+  if(dragging&&moved)lastDragAt=Date.now();
+  dragging=false;
+  try{if(marquee&&e&&e.pointerId!==undefined&&marquee.hasPointerCapture(e.pointerId))
+    marquee.releasePointerCapture(e.pointerId);}catch(err){}
+}
+window.addEventListener('pointerup',endDrag,true);
+window.addEventListener('pointercancel',endDrag,true);
+window.addEventListener('click',function(e){
+  if(zoomOpen()&&lb.contains(e.target)){
+    e.stopImmediatePropagation();e.preventDefault();
+    lb.style.display='none';return;
+  }
+  if(!marquee)return;
+  var mr=marquee.getBoundingClientRect();
+  if(e.clientX<mr.left||e.clientX>mr.right||e.clientY<mr.top||e.clientY>mr.bottom)return;
+  var c=cardAt(e.clientX,e.clientY);
+  if(!c)return;
+  e.stopImmediatePropagation();e.preventDefault();
+  var dist=downX===null?0:Math.abs(e.clientX-downX);
+  if(moved||dist>=6||Date.now()-lastDragAt<80){moved=false;return;}
+  var im=visiblePicture(c,e.clientX,e.clientY);
+  if(im){
+    if(lb){var li=lb.querySelector('img');if(li)li.src=im.src;
+      lb.style.display='flex';lb.style.pointerEvents='auto';}
+    return;
+  }
+  if(pinned.has(c)){
+    pinned.delete(c);
+    if(hoverCard===c)suppressCard=c;
+  }else{
+    pinned.add(c);
+    if(suppressCard===c)suppressCard=null;
+  }
+  render();
+},true);
+cards().forEach(function(c){c.querySelectorAll('img').forEach(function(i){i.draggable=false;});});
+render();apply();
+})();
+</script>
